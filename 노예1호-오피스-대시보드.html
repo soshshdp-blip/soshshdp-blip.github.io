@@ -329,7 +329,7 @@
 
   <footer>
     <b>노예1호</b> · 데이터는 각 파트 작업현황 파일 기준<br>
-    최종 갱신 2026-11-29 22:25
+    최종 갱신 2026-11-30 22:57
   </footer>
 </div>
 
@@ -413,30 +413,32 @@ const PARTS = {
   wp: {
     name:'워드프레스', kicker:'WORDPRESS · theinformationinthestock.co.kr', avatar:'📈',
     title:'주식 블로그 · 트레이딩뷰',
-    sub:'공개 23편 · 예약 놓침 0편이에요',
+    sub:'공개 24편 · 301 리디렉션 20건이에요',
     goal:'목표 <b>애드센스 승인 + 일 방문자 1만 명</b>',
-    stats:[{k:'공개 글',v:'23',u:'편'},{k:'예약 놓침',v:'0',u:'편'},{k:'애드센스',v:'검토 중',c:'b'}],
-    segs:[{w:23,c:'#10b981'}],
-    legend:[['#10b981','공개 23편 · 예약·놓침 0편']],
+    stats:[{k:'공개 글',v:'24',u:'편'},{k:'301 리디렉션',v:'20',u:'건',c:'g'},{k:'애드센스',v:'검토 중',c:'b'}],
+    segs:[{w:24,c:'#10b981'}],
+    legend:[['#10b981','공개 24편 · 301 20건']],
     done:[
-      {t:'경제 캘린더 사용법 발행', d:'ID 383 · 공백 제외 2,827자 · Rank Math 72점 · 실제 UI 이미지 2장'},
-      {t:'예약 놓침 3편 복구', d:'스크리너(263) · 웹훅(272) · 차트 비교(285) 공개 처리 후 색인 요청'},
-      {t:'색인 4건 + 사이트맵 재제출', d:'post-sitemap.xml 발견 20 → 24개 · 404 「수정 결과 확인」 요청'},
-      {t:'페이퍼 트레이딩 발행', d:'ID 376 · 2,763자 · Rank Math 73점 · VWAP 복구'}
+      {t:'미색인 7편 내부링크 보강', d:'파인 스크립트·렌코·멀티 차트·ATR·피보나치·매물대·MACD에 색인된 글 3~5곳씩 연결 · 잘못 걸린 링크 8건 수정'},
+      {t:'404 옛 글 17건 홈 301', d:'엑셀·노션·PPT·PDF·반도체·이차전지·LNG·위성·ISA 등 17개 URL 전부 301 → 200 확인 · 봇·미디어·살아 있는 글은 제외'},
+      {t:'한글 슬러그 4편 영문 교체', d:'270 pine-script-v5 · 271 strategy-tester · 272 webhook-api · 263 stock-screener · 옛 주소 Rank Math 301'},
+      {t:'색인 요청 4건 + 사이트맵 재제출', d:'새 영문 URL 4편 URL 검사 → 색인 생성 요청 · post-sitemap.xml 재제출'}
     ],
     wait:[
       {t:'애드센스 승인 결과 대기', d:'pub-1644178607389031 · 11/25 검토 요청 · Ads.txt 승인 · 정책 위반 0건'},
-      {t:'서치콘솔 404 10건 → 301 확인 요청', d:'7건 실제 301 확인 · WP-Cron 예약 지연 주의'},
-      {t:'「크롤링됨-색인 안 됨」 9건', d:'Rank Math 404 옛 글 8건 · 홈 301 일괄 검토'},
-      {t:'한글 슬러그 4편 영문 교체 (선택)', d:'ID 271·270·272·263 · 서치콘솔 개별 속성 20여 개 정리'}
+      {t:'서치콘솔 「수정 결과 확인」', d:'301 규칙 20건 반영 · 서치콘솔에서 수정 결과 확인을 눌러 재크롤링 요청 필요'},
+      {t:'미색인 7편 재크롤링 대기', d:'내부 링크 보강 후 구글 재방문을 기다리는 중 · 색인 20 / 미색인 40'},
+      {t:'서치콘솔 개별 속성 20여 개 정리', d:'글 URL이 개별 속성·사이트맵 경로로 등록된 항목 정리(미실행)'}
     ],
     links:[
       {l:'블로그 홈',u:'https://theinformationinthestock.co.kr/'},
-      {l:'11/29 경제 캘린더',u:'https://theinformationinthestock.co.kr/tradingview-economic-calendar-guide/'},
-      {l:'11/29 차트 비교 (복구)',u:'https://theinformationinthestock.co.kr/tradingview-compare-relative-strength/'}
+      {l:'파인 스크립트 (새 슬러그)',u:'https://theinformationinthestock.co.kr/tradingview-pine-script-v5-guide/'},
+      {l:'전략 테스터 (새 슬러그)',u:'https://theinformationinthestock.co.kr/tradingview-strategy-tester-backtest-guide/'},
+      {l:'렌코 차트',u:'https://theinformationinthestock.co.kr/tradingview-renko-chart-guide/'},
+      {l:'11/29 경제 캘린더',u:'https://theinformationinthestock.co.kr/tradingview-economic-calendar-guide/'}
     ],
     routine:{t:'매일 10:00', d:'트레이딩뷰 SEO 글 1편 발행 + 색인 요청'},
-    updated:'최종 갱신 2026-11-29 10:50'
+    updated:'최종 갱신 2026-11-30 22:57'
   },
   free: {
     name:'무료응모', kicker:'INSTAGRAM · lilyoung3238', avatar:'🎁',
