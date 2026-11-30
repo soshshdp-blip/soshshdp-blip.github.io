@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 컨디션 연구소 작업현황</title>
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --text:#181a1f; --sub:#606773; --line:#e5e8ee; --green:#0f9d58; --amber:#d97706; --blue:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  .head { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:14px; }
+  .head h1 { margin:0 0 6px; font-size:20px; }
+  .meta { font-size:13px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; }
+  .stat { background:#f3f5f8; border-radius:10px; padding:10px 12px; }
+  .stat .k { font-size:12px; color:var(--sub); }
+  .stat .v { font-size:17px; font-weight:700; margin-top:2px; }
+  .sec { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+  .sec h2 { margin:0 0 12px; font-size:16px; }
+  .item { padding:10px 0; border-top:1px solid var(--line); }
+  .item:first-of-type { border-top:none; padding-top:0; }
+  .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; margin-right:6px; }
+  .done { background:#e6f6ee; color:var(--green); }
+  .wait { background:#fef3c7; color:var(--amber); }
+  .title { font-weight:600; font-size:14px; }
+  .desc { font-size:13px; color:var(--sub); margin-top:4px; }
+  a { color:var(--blue); text-decoration:none; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>🌿 오늘의 컨디션 연구소 작업현황</h1>
+    <div class="meta">계정: lk37***@naver.com · 주제: 건강·수면·식습관·운동·마음 루틴 · 최종 갱신: 2026-11-30 09:00</div>
+    <div class="grid">
+      <div class="stat"><div class="k">공개 글</div><div class="v">7편</div></div>
+      <div class="stat"><div class="k">임시저장 대기</div><div class="v">6편</div></div>
+      <div class="stat"><div class="k">자동 루틴</div><div class="v">매일 07:30</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>🎨 레이아웃·위젯 방문자 시선 개편 (2026-11-29)</h2>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">PC 홈을 2단(글 왼쪽·사이드바 오른쪽)으로 전환</span>
+      <div class="desc">프로필·카테고리·검색이 글 목록 아래에 깔려 있던 구조를 오른쪽 사이드바로 옮기고 글 영역을 '보통'으로 줄여 본문 줄 길이를 읽기 좋게 했습니다.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">상단 메뉴 정리 + 카테고리 바로가기 4개</span>
+      <div class="desc">버튼 역할을 못 하던 프롤로그·지도·서재를 끄고, 블로그 · 수면·피로관리 · 식습관·혈당루틴 · 운동·자세교정 · 마음·책·자기계발로 정리했습니다.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">'From. 블로그씨' 질문 위젯 끔</span>
+      <div class="desc">블로그씨 질문을 '배달중지'로 바꿔 홈의 질문 상자를 없앴습니다.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">사이드바 위젯 정리</span>
+      <div class="desc">남긴 것: 프로필 · 카테고리 · 이웃커넥트 · 검색. 뺀 것: 블로그정보 · 최근댓글. 따로 추가된 위젯은 없었습니다.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">스킨을 '도큐먼트' → '라인'으로 변경</span>
+      <div class="desc">팁인라이프와 같은 계열로 맞춰 두 블로그가 한 사람이 운영하는 느낌을 주도록 했습니다. 프로필 영역도 초록 원형 로고로 깔끔하게 보입니다.</div>
+    </div>
+    <div class="item">
+      <span class="badge wait">보류</span><span class="title">상단 타이틀(배너) 위치</span>
+      <div class="desc">라인 스킨 + 2단 레이아웃에서 '타이틀' 박스가 페이지 맨 아래로 내려가 배너를 상단에 세울 수 없었습니다(레이아웃 편집기에서 자리 이동이 되지 않음). 임시로 제목 표시를 꺼 두었고, 상단에 배너를 다시 세우려면 '블로그 쉽게 꾸미기'로 커버를 잡거나 다른 레이아웃을 고르는 편이 확실합니다.</div>
+    </div>
+    <div class="item">
+      <span class="badge wait">확인</span><span class="title">모바일 커버 글자 겹침</span>
+      <div class="desc">모바일홈은 커버 그림에 박힌 '오늘의 컨디션 연구소' 글자 위로 블로그명이 또 겹쳐 보입니다. 글자 없는 1080×460 커버로 바꾸면 해결됩니다.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">링크</span><span class="title">전/후 비교 스크린샷</span>
+      <div class="desc">handoffs/🎨-네이버-두-블로그-레이아웃-위젯-방문자-시선-개편/screenshots/06~08 (전 PC·후 PC·후 모바일)</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>⏳ 대기 / 확인 필요</h2>
+    <div class="item">
+      <span class="badge wait">대기</span><span class="title">2026-11-30 임시저장 4편 발행 여부</span>
+      <div class="desc">08:16 / 08:25 / 08:34 / 08:46 저장 · 전편 2,302~2,494자 · 대표 썸네일 1장 + 본문 사진 4~5장을 소제목마다 교차 배치 · 가운데 정렬 · 인용구 도입 + CHECK POINT 글상자 · 해시태그 6개. 발행 버튼은 누르지 않았습니다(공개 글 7편 그대로).</div>
+    </div>
+    <div class="item">
+      <span class="badge wait">대기</span><span class="title">2026-11-29 임시저장 2편 남아 있음</span>
+      <div class="desc">코골이고치는법(08:02) · 골반전방경사(08:29)는 아직 임시저장 상태입니다. 같은 날짜 공복혈당 105·미움받을용기 2편은 사용자가 발행했습니다.</div>
+    </div>
+    <div class="item">
+      <span class="badge wait">참고</span><span class="title">1회 한정 블로그 URL 주소 변경 · 이웃 0명</span>
+      <div class="desc">현재 주소는 `blog.naver.com/lk37111` (변경 원하시면 1회 변경 가능).</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>✅ 최근 작업 로그</h2>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">2026-11-30 08:16~08:46 · 홈판형 글 4편 임시저장(카테고리별 1편)</span>
+      <div class="desc">수면·피로관리 <b>다리쥐나는이유</b>(월 11,880 / 문서 34,170 / 지수 2.88 · 2,462자 · 사진 6장) · 식습관·혈당루틴 <b>저혈당증상</b>(월 18,570 / 문서 238,953 / 지수 12.87 · 2,494자 · 사진 5장) · 운동·자세교정 <b>지간신경종</b>(월 9,860 / 문서 34,687 / 지수 3.52 · 2,302자 · 사진 5장) · 마음·책·자기계발 <b>쇼펜하우어아포리즘</b>(월 3,060 / 문서 7,309 / 지수 2.39 · 2,311자 · 사진 5장). 전편 제목 25~35자로 키워드 원형 포함, 도입 인용구 + 1~4 소제목 + CHECK POINT 인용구 + 댓글 질문 + 해시태그 6개, 실사진(Openverse CC0 / Wikimedia Commons)만 사용.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">2026-11-29 08:02~08:43 · 홈판형 글 4편 임시저장(카테고리별 1편)</span>
+      <div class="desc">수면·피로관리 <b>코골이고치는법</b>(월 7,860 / 문서 14,544 / 꿀통 1.85) · 식습관·혈당루틴 <b>공복혈당 105</b>(월 970 / 문서 12,328 / 꿀통 12.7) · 운동·자세교정 <b>골반전방경사</b>(월 6,020 / 문서 106,439 / 꿀통 17.7) · 마음·책·자기계발 <b>미움받을용기</b>(월 14,240 / 문서 179,578 / 꿀통 12.6). 전편 도입 인용구 + 1~4 소제목 + CHECK POINT 인용구 + 댓글 유도 질문 + 해시태그 6개, 실사진 5장(대표 포함)을 소제목마다 교차 배치.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">2026-11-28 20:48 · 브레인포그 홈판용 1편 임시저장(사용자가 21:42 발행)</span>
+      <div class="desc">키워드 브레인포그(월 7,190 / 문서 56,212 / 꿀통 7.83) · 수면·피로관리 · 2,317자 · 1:1 대표 썸네일 + 본문 사진 4장 교차 배치 · 해시태그 6개 · 가운데 정렬 · 식후혈당 글은 사용자가 11:29 발행(공개 4편).</div>
+    </div>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">2026-11-28 11:24 · 기존 3편 밸런스 수정 + 4번째 글 임시저장</span>
+      <div class="desc">공개된 3편(렘수면 20% · 라운드숄더 · 도둑맞은집중력)의 4번 소제목 뒤 사진 누락 및 깨진 CHECK POINT 수정. 식후혈당 글 1편 임시저장.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">2026-11-28 10:20 · 매일 오전 7시 30분 4편 자동 임시저장 루틴 등록</span>
+      <div class="desc">카테고리 4곳에 각 1편씩 글·사진 균형 맞춰 매일 07:30 임시저장(2026-11-29 첫 실행).</div>
+    </div>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">2026-11-28 00:38 · 블로그 A-Z 브랜딩 재구축</span>
+      <div class="desc">딥그린·아이보리 배너(966×300), 프로필(500×500), 모바일 커버(1080×460), 카테고리 4종 세팅 완료.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">링크</span><span class="title">블로그 홈 및 공개 글</span>
+      <div class="desc">
+        <a href="https://blog.naver.com/lk37111" target="_blank">블로그 홈</a> ·
+        <a href="https://blog.naver.com/lk37111/224495269386" target="_blank">렘수면 20%</a> ·
+        <a href="https://blog.naver.com/lk37111/224495269521" target="_blank">라운드숄더</a> ·
+        <a href="https://blog.naver.com/lk37111/224495269637" target="_blank">도둑맞은집중력</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

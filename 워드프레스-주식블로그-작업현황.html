@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>워드프레스 주식블로그 작업현황</title>
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --text:#181a1f; --sub:#606773; --line:#e5e8ee; --green:#0f9d58; --amber:#d97706; --blue:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  .head { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:14px; }
+  .head h1 { margin:0 0 6px; font-size:20px; }
+  .meta { font-size:13px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; }
+  .stat { background:#f3f5f8; border-radius:10px; padding:10px 12px; }
+  .stat .k { font-size:12px; color:var(--sub); }
+  .stat .v { font-size:17px; font-weight:700; margin-top:2px; }
+  .sec { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+  .sec h2 { margin:0 0 12px; font-size:16px; }
+  .item { padding:10px 0; border-top:1px solid var(--line); }
+  .item:first-of-type { border-top:none; padding-top:0; }
+  .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; margin-right:6px; }
+  .done { background:#e6f6ee; color:var(--green); }
+  .wait { background:#fef3c7; color:var(--amber); }
+  .title { font-weight:600; font-size:14px; }
+  .desc { font-size:13px; color:var(--sub); margin-top:4px; }
+  a { color:var(--blue); text-decoration:none; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>📈 워드프레스 주식블로그 작업현황</h1>
+    <div class="meta">사이트: theinformationinthestock.co.kr · 목표: 애드센스 승인 + 일 방문자 1만 명 · 최종 갱신: 2026-11-30 11:12</div>
+    <div class="grid">
+      <div class="stat"><div class="k">공개 글</div><div class="v">24편</div></div>
+      <div class="stat"><div class="k">예약 놓침</div><div class="v">0편</div></div>
+      <div class="stat"><div class="k">애드센스</div><div class="v">검토 중</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>⏳ 대기 / 확인 필요</h2>
+    <div class="item">
+      <span class="badge wait">대기</span><span class="title">애드센스 승인 결과 대기</span>
+      <div class="desc">pub-1644178607389031 · 2026-11-25 검토 요청 완료(Ads.txt 승인됨 · 정책 위반 0건).</div>
+    </div>
+    <div class="item">
+      <span class="badge done">해결</span><span class="title">11/28 밤~11/29 예약 놓침 3편 복구 완료</span>
+      <div class="desc">스크리너(ID 263, 11/28 21:38) · 웹훅(ID 272, 11/28 22:25) · 차트 비교(ID 285, 11/29 10:00) 모두 공개 처리(HTTP 200) 후 서치콘솔 색인 요청 완료. 현재 예약·놓침 0편.</div>
+    </div>
+    <div class="item">
+      <span class="badge wait">진행</span><span class="title">서치콘솔 404 10건 → 301 홈 리디렉션 「수정 결과 확인」 요청</span>
+      <div class="desc">노션·엑셀·흑자도산·/안녕하세요/·카테고리·미리캔버스 등 7건은 실제 301 확인. WP-Cron 예약 지연은 계속 주의.</div>
+    </div>
+    <div class="item">
+      <span class="badge wait">진행</span><span class="title">서치콘솔 「크롤링됨-색인 안 됨」 15건 (11/30 확인) · Rank Math 404 옛 글 다수</span>
+      <div class="desc">11/30 점검 결과 색인 20 / 미색인 40(크롤링됨-미색인 15 · 404 21 · noindex 1 · robots 1 · 발견됨-미색인 1 외). 크롤링됨-미색인 15건 중 트레이딩뷰 글 7편(파인 스크립트 270 · 렌코 370 · 멀티 차트 281 · ATR 262 · 피보나치 259 · 매물대 254 · MACD 250)은 robots <code>index,follow</code>, og:image·메타 설명 모두 정상임을 확인 — 기술 오류가 아니라 구글의 품질 판단으로 보이며, 내부 링크 보강이 다음 개선 지점. 삭제된 옛 글(엑셀·PPT·LNG·반도체 등)은 404 상태로 홈 301 일괄 적용은 미실행(건별 지정 필요).</div>
+    </div>
+    <div class="item">
+      <span class="badge wait">선택</span><span class="title">한글 슬러그 4편 영문 교체 &amp; 서치콘솔 개별 속성 정리</span>
+      <div class="desc">ID 271(전략 테스터)·270(파인 스크립트)·272(웹훅)·263(스크리너) 슬러그가 한글 그대로. 영문 교체+301, 서치콘솔 개별 속성 20여 개 정리 여부.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>✅ 최근 작업 로그</h2>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">2026-11-30 10:33 · 슈퍼트렌드 발행 + 색인 1건 + 사이트맵 재제출</span>
+      <div class="desc">신규 발행 <a href="https://theinformationinthestock.co.kr/tradingview-supertrend-guide/" target="_blank">트레이딩뷰 슈퍼트렌드 설정법</a>(ID 387, 공백 제외 3,685자, Rank Math 74점, H2 5·H3 4·비교 표 1·목록 2·FAQ 3, 트레이딩뷰 실제 UI 직접 캡처 이미지 2장 1920×993, 태그 5개, 내부 링크 3·외부 링크 1). 예약·놓침 글 0편(복구 대상 없음). 서치콘솔 색인 생성 요청 1건, post-sitemap.xml 재제출(25개 URL 게시 확인), 404 모니터 37항목 점검(봇 스캔·삭제된 옛 글 위주, paper_2.png는 현재 200).</div>
+    </div>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">2026-11-29 10:45 · 경제 캘린더 발행 + 예약 놓침 3편 복구 + 색인 4건</span>
+      <div class="desc">신규 발행 <a href="https://theinformationinthestock.co.kr/tradingview-economic-calendar-guide/" target="_blank">트레이딩뷰 경제 캘린더 사용법</a>(ID 383, 공백 제외 2,827자, Rank Math 72점, 실제 UI 이미지 2장 2560×1600, 태그 5개). 예약 놓침 263·272·285 복구 공개 후 4개 URL 색인 생성 요청, post-sitemap.xml 재제출(발견 20→24개), 서치콘솔 404 「수정 결과 확인」 요청.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">2026-11-28 10:50 · 페이퍼 트레이딩 발행 + VWAP 복구 + 서치콘솔 색인 2건</span>
+      <div class="desc">신규 발행(ID 376, 2,763자, Rank Math 73점), 예약 놓친 ID 283 복구, 두 글 모두 서치콘솔 색인 요청 &amp; 사이트맵(20개) 재제출, 404 2건 301 추가(총 14건).</div>
+    </div>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">2026-11-27 밤 · 바 리플레이 · 전략 테스터 · 파인 스크립트 색인 3건</span>
+      <div class="desc">할당량 풀려 3건 색인 요청 완료 및 404 리디렉션 4건 추가. 매일 10:00 루틴에 색인 요청 절차 명시 반영.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">링크</span><span class="title">주요 URL</span>
+      <div class="desc">
+        <a href="https://theinformationinthestock.co.kr/" target="_blank">블로그 홈</a> ·
+        <a href="https://theinformationinthestock.co.kr/tradingview-supertrend-guide/" target="_blank">11/30 슈퍼트렌드</a> ·
+        <a href="https://theinformationinthestock.co.kr/tradingview-economic-calendar-guide/" target="_blank">11/29 경제 캘린더</a> ·
+        <a href="https://theinformationinthestock.co.kr/tradingview-compare-relative-strength/" target="_blank">11/29 차트 비교(복구)</a> ·
+        <a href="https://theinformationinthestock.co.kr/tradingview-paper-trading-guide/" target="_blank">11/28 페이퍼 트레이딩</a> ·
+        <a href="https://theinformationinthestock.co.kr/tradingview-vwap-obv-guide/" target="_blank">11/28 VWAP·OBV</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

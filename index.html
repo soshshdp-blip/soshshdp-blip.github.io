@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#162238">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="노예1호 작업현황">
+<meta name="description" content="무료응모·체험단, 네이버 블로그 2종, 워드프레스, 대기 항목을 한 화면에서 보는 작업현황 대시보드">
+<title>노예1호 작업현황</title>
+<!-- 인라인 SVG 파비콘: 연두색 ㅍ -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23162238'/%3E%3Cg fill='%23c2f24d'%3E%3Crect x='8' y='5' width='3.6' height='22' rx='1.2'/%3E%3Crect x='20.4' y='5' width='3.6' height='22' rx='1.2'/%3E%3Crect x='8' y='9.6' width='16' height='3.6' rx='1.2'/%3E%3Crect x='8' y='19' width='16' height='3.6' rx='1.2'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#162238; --navy2:#1e3049;
+    --bg:#f1f4f9; --card:#fff; --line:#e8ecf3;
+    --ink:#1b2230; --ink2:#3b4455; --muted:#6f7889; --faint:#9aa3b2;
+    --green:#0f9d58; --blue:#2563eb; --orange:#d97706; --violet:#7c3aed;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:#dfe5ee;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    position:relative;
+    max-width:460px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--bg);
+    box-shadow:0 0 0 1px rgba(16,24,40,.04), 0 18px 50px -20px rgba(16,24,40,.35);
+    overflow-x:hidden;
+    padding-bottom:28px;
+  }
+
+  /* ---------- header ---------- */
+  .hd{
+    position:relative;
+    background:
+      radial-gradient(120% 85% at 82% -18%, rgba(66,110,180,.55) 0%, rgba(66,110,180,0) 58%),
+      linear-gradient(158deg,#1d3149 0%, #162238 72%);
+    color:#fff;
+    padding:18px 18px 34px;
+    border-radius:0 0 22px 22px;
+  }
+  .brand{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .logo{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none}
+  .brand .bt{font-size:9.5px;letter-spacing:1.6px;color:rgba(255,255,255,.52);font-weight:700}
+  .hd h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.7px;line-height:1.25}
+  .hd .sub{margin:9px 0 0;font-size:12px;line-height:1.62;color:rgba(255,255,255,.74);letter-spacing:-.1px}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;
+    margin-top:13px;padding:5px 12px 5px 10px;border-radius:999px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.15);
+    font-size:11px;font-weight:600;color:#e6edf6;letter-spacing:.1px;
+    backdrop-filter:blur(3px);
+  }
+  .pillrow{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+  .pill-link{text-decoration:none;padding:5px 12px;cursor:pointer}
+  .pill-link:active{background:rgba(255,255,255,.18)}
+  .dot{width:6px;height:6px;border-radius:50%;background:#46d17e;box-shadow:0 0 0 3px rgba(70,209,126,.18);flex:none}
+
+  /* ---------- main ---------- */
+  main{padding:0 16px;margin-top:-18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .card{
+    position:relative;display:block;width:100%;text-align:left;
+    background:var(--card);border:0;border-radius:var(--radius);
+    padding:13px 12px 13px;
+    box-shadow:0 1px 2px rgba(16,24,40,.05), 0 12px 26px -18px rgba(16,24,40,.45);
+    cursor:pointer;font-family:inherit;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .card:active{transform:scale(.982);box-shadow:0 1px 2px rgba(16,24,40,.06)}
+  .card .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .card .name{font-size:12px;font-weight:700;color:#39414f;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .more{font-size:10px;color:#a2aab7;font-weight:600;white-space:nowrap;flex:none}
+  .num{margin-top:7px;font-size:30px;font-weight:800;line-height:1.05;letter-spacing:-1.2px;display:flex;align-items:baseline;gap:1px}
+  .num small{font-size:11.5px;font-weight:700;letter-spacing:-.2px}
+  .card .lines{margin-top:8px;display:flex;flex-direction:column;gap:1px}
+  .card .ln{font-size:10.5px;line-height:1.5;color:#6b7486;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .c-green .num{color:var(--green)}
+  .c-blue .num{color:var(--blue)}
+  .c-orange .num{color:var(--orange)}
+  .c-violet .num{color:var(--violet)}
+
+  .quicklink{
+    display:flex;align-items:center;gap:10px;margin-top:10px;padding:11px 13px;
+    background:#fff;border-radius:14px;text-decoration:none;
+    box-shadow:0 1px 2px rgba(16,24,40,.05), 0 12px 26px -18px rgba(16,24,40,.4);
+  }
+  .quicklink:active{transform:scale(.99)}
+  .ql-ic{width:30px;height:30px;border-radius:9px;background:#eef2f8;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+  .ql-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+  .ql-tx b{font-size:12px;font-weight:800;color:#2a3242;letter-spacing:-.3px}
+  .ql-tx span{font-size:10px;color:#8b94a4;margin-top:1px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ql-arrow{font-size:16px;color:#b3bccb;flex:none;line-height:1}
+
+  /* ---------- panels ---------- */
+  .panel{
+    background:#fff;border-radius:var(--radius);margin-top:12px;padding:14px 14px 6px;
+    box-shadow:0 1px 2px rgba(16,24,40,.05), 0 12px 26px -18px rgba(16,24,40,.4);
+  }
+  .ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+  .ph h3{margin:0;font-size:12.5px;font-weight:800;color:#2a3242;letter-spacing:-.3px}
+  .ph span{font-size:10px;color:#a2aab7;font-weight:600}
+  .rt{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .rt:first-of-type{border-top:0}
+  .rt .tm{font-size:10.5px;font-weight:800;color:var(--navy2);background:#eef2f8;border-radius:7px;padding:3px 7px;flex:none;letter-spacing:-.2px}
+  .rt .tx{font-size:11.5px;color:#4a5365;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.2px}
+  .rt .st{font-size:9.5px;font-weight:700;color:var(--green);background:#e8f7ef;border-radius:999px;padding:2px 7px;flex:none}
+  .rt .st.live{color:#b45309;background:#fef3c7}
+
+  .feed{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;cursor:pointer;font-family:inherit}
+  .feed:first-of-type{border-top:0}
+  .feed .ft{font-size:9.5px;font-weight:700;color:#a2aab7;letter-spacing:.2px}
+  .feed .fm{font-size:11.5px;color:#39414f;margin-top:3px;line-height:1.45;letter-spacing:-.2px}
+  .feed .fm b{color:var(--ink);font-weight:700}
+
+  .addhint{
+    margin-top:12px;border:1px dashed #cbd4e1;border-radius:14px;
+    padding:12px 13px;background:rgba(255,255,255,.55);
+  }
+  .addhint .t{font-size:11.5px;font-weight:800;color:#4a5365;letter-spacing:-.2px}
+  .addhint .d{font-size:10.5px;color:#7d8696;margin-top:4px;line-height:1.55;letter-spacing:-.2px}
+  .foot{margin:14px 2px 0;font-size:9.5px;color:#a8b0be;line-height:1.6;text-align:center;letter-spacing:-.1px}
+
+  /* ---------- detail screen ---------- */
+  .detail{
+    position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);
+    width:100%;max-width:460px;background:var(--bg);z-index:30;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .detail[hidden]{display:none}
+  .dhd{
+    flex:none;z-index:5;
+    background:
+      radial-gradient(120% 85% at 85% -25%, rgba(66,110,180,.45) 0%, rgba(66,110,180,0) 60%),
+      linear-gradient(158deg,#1d3149 0%, #162238 78%);
+    color:#fff;padding:12px 16px 14px;
+  }
+  .drow{display:flex;align-items:center;gap:11px}
+  .back{
+    width:32px;height:32px;flex:none;border-radius:10px;cursor:pointer;
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);
+    display:flex;align-items:center;justify-content:center;padding:0;
+  }
+  .back svg{width:16px;height:16px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .dtt{min-width:0}
+  .dtt h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dtt p{margin:2px 0 0;font-size:10.5px;color:rgba(255,255,255,.62);letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dstats{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px 0}
+  .ds{background:#fff;border-radius:12px;padding:9px 10px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 10px 22px -18px rgba(16,24,40,.4)}
+  .ds .k{font-size:9.5px;color:#8b94a4;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ds .v{font-size:15px;font-weight:800;margin-top:2px;letter-spacing:-.5px}
+  .ds .v small{font-size:9.5px;font-weight:700;margin-left:1px}
+  .dtools{flex:none;padding:11px 16px 8px;background:var(--bg);position:relative;z-index:4;
+    box-shadow:0 8px 10px -10px rgba(16,24,40,.22)}
+  .search{position:relative}
+  .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:13px;height:13px;stroke:#98a1b0;stroke-width:2;fill:none}
+  .search input{
+    width:100%;height:36px;border-radius:11px;border:1px solid #e2e7ef;background:#fff;
+    padding:0 12px 0 30px;font-size:12px;font-family:inherit;color:var(--ink);outline:none;
+    letter-spacing:-.2px;
+  }
+  .search input:focus{border-color:#b9c6db}
+  .tabs{display:flex;gap:6px;margin-top:9px}
+  .tab{
+    flex:1;height:30px;border-radius:9px;border:1px solid #e2e7ef;background:#fff;
+    font-size:11px;font-weight:700;color:#7b8494;cursor:pointer;font-family:inherit;letter-spacing:-.2px;
+  }
+  .tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .dbody{padding:2px 16px 30px;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .grp{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;color:#8b94a4;letter-spacing:.5px;margin:16px 0 4px}
+  .grp i{width:4px;height:4px;border-radius:50%;background:#c4ccda;display:inline-block}
+  .grp:first-child{margin-top:6px}
+  .row{background:none;border-top:1px solid var(--line);padding:11px 0}
+  .row:first-of-type{border-top:0}
+  .bdg{display:inline-block;font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;margin-right:5px;letter-spacing:-.1px}
+  .b-wait{background:#fef3c7;color:#a16207}
+  .b-done{background:#e6f6ee;color:#0f8a4d}
+  .b-info{background:#eef2f8;color:#5b6577}
+  .b-closed{background:#f1f2f5;color:#8b94a4}
+  .row .t{font-size:12.5px;font-weight:700;color:#222a38;line-height:1.42;letter-spacing:-.3px;margin-top:3px}
+  .row .d{font-size:11px;color:#6f7889;line-height:1.62;margin-top:4px;letter-spacing:-.2px;word-break:keep-all}
+  .row .d a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(37,99,235,.25)}
+  .empty{padding:34px 0;text-align:center;font-size:11.5px;color:#98a1b0}
+  .dnote{margin:18px 0 0;font-size:9.5px;color:#a8b0be;text-align:center;line-height:1.6}
+
+  @media (min-width:461px){
+    .app{border-radius:0}
+    .num{font-size:31px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hd">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 32 32"><g fill="#c2f24d"><rect x="8" y="5" width="3.6" height="22" rx="1.2"/><rect x="20.4" y="5" width="3.6" height="22" rx="1.2"/><rect x="8" y="9.6" width="16" height="3.6" rx="1.2"/><rect x="8" y="19" width="16" height="3.6" rx="1.2"/></g></svg>
+      </span>
+      <span class="bt">NOYE 1 · WORK DESK</span>
+    </div>
+    <h1>노예1호 작업현황</h1>
+    <p class="sub">2026년 11월 30일 (월) · 무료응모 · 네이버 블로그 2종 · 워드프레스 · 대기 항목</p>
+    <div class="pillrow">
+      <span class="pill"><span class="dot"></span>갱신 2026-11-30 21:57 KST</span>
+      <a class="pill pill-link" href="./노예1호-오피스-대시보드.html">🏢 오피스 맵</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="grid"></div>
+
+    <a class="quicklink" href="./노예1호-오피스-대시보드.html">
+      <span class="ql-ic">🏢</span>
+      <span class="ql-tx"><b>오피스 맵 보기</b><span>방 5개 지도에서 파트별 현황 열기</span></span>
+      <span class="ql-arrow">›</span>
+    </a>
+
+    <section class="panel">
+      <div class="ph"><h3>오늘의 자동 루틴</h3><span>11/30</span></div>
+      <div class="rt"><span class="tm">07:00</span><span class="tx">팁인라이프 · 홈판용 4편 임시저장</span><span class="st">완료</span></div>
+      <div class="rt"><span class="tm">07:30</span><span class="tx">컨디션 연구소 · 4편 임시저장</span><span class="st">완료</span></div>
+      <div class="rt"><span class="tm">10:00</span><span class="tx">워드프레스 · 1편 발행 + 색인</span><span class="st">완료</span></div>
+      <div class="rt"><span class="tm">상시</span><span class="tx">무료응모 · 마감 임박 건 확인</span><span class="st live">진행</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h3>최근 완료</h3><span>탭하면 상세</span></div>
+      <button class="feed" data-go="free"><div class="ft">오늘 저녁 · 무료응모</div><div class="fm"><b>11건 추가 응모</b> · 오늘 합계 21건 (관광공사 설문·영화진흥위원회 등)</div></button>
+      <button class="feed" data-go="wp"><div class="ft">10:33 · 워드프레스</div><div class="fm"><b>트레이딩뷰 슈퍼트렌드</b> 발행 · Rank Math 74점 · 색인 요청</div></button>
+      <button class="feed" data-go="blog"><div class="ft">08:45 · 네이버 블로그</div><div class="fm"><b>팁인라이프 4편</b> 임시저장 완료 (발행 없음)</div></button>
+    </section>
+
+    <div class="addhint">
+      <div class="t">홈 화면에 추가</div>
+      <div class="d">Safari는 공유 → ‘홈 화면에 추가’, Chrome은 ⋮ → ‘앱 설치’를 누르면 주소창 없이 앱처럼 열립니다.</div>
+    </div>
+
+    <p class="foot">수치는 작업현황 파일 4종 기준 · 루틴 실행 후 갱신<br>되돌릴 수 없는 일(발행·결제·예매·연락)은 본인 확인 후 진행</p>
+  </main>
+</div>
+
+<div class="detail" id="detail" hidden>
+  <header class="dhd">
+    <div class="drow">
+      <button class="back" id="back" aria-label="뒤로">
+        <svg viewBox="0 0 24 24"><polyline points="14.5,5 7.5,12 14.5,19"/></svg>
+      </button>
+      <div class="dtt"><h2 id="dTitle">—</h2><p id="dSub">—</p></div>
+    </div>
+  </header>
+  <div class="dstats" id="dStats"></div>
+  <div class="dtools">
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg>
+      <input id="q" type="search" placeholder="이 목록에서 검색 (제목·내용)" autocomplete="off">
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-tab="all">전체</button>
+      <button class="tab" data-tab="wait">대기</button>
+      <button class="tab" data-tab="done">완료</button>
+    </div>
+  </div>
+  <div class="dbody" id="dBody"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ------- 데이터 (갱신 시 이 블록과 헤더의 갱신 시각을 함께 수정) ------- */
+  var DATA = {
+    order: ['free','blog','wait','wp'],
+
+    free: {
+      name:'무료응모 · 체험단',
+      short:'무료응모·체험단',
+      count:'94', unit:'건', tone:'green',
+      lines:['오늘 21건 완료','화성시·관광공사 등'],
+      sub:'누적 94건 · 오늘 21건 · 보류 4건',
+      stats:[{k:'누적 완료',v:'94',u:'건'},{k:'오늘 완료',v:'21',u:'건'},{k:'보류·대기',v:'4',u:'건'}],
+      groups:[
+        {label:'대기 · 확인 필요', items:[
+          {s:'wait', t:'모두의 광장 계열 2건 (농림식품기술기획평가원 · 행정안전부)',
+           d:'회원가입 + 휴대폰 본인인증이 있어야 제출됩니다. 농림식품은 11/30 15:00 마감, 행안부는 진행 중.'},
+          {s:'wait', t:'NH농협생명 투썸 아메리카노 300명',
+           d:'빈칸 퀴즈는 풀 수 있지만 통신사 본인인증이 필수라 제출하지 못했습니다. (11/30 23:59)'},
+          {s:'wait', t:'성평등가족부 11월 이벤트 (제과 상품권 5,000원 80명)',
+           d:'정답(2008년 이후 출생자 · 노래방 · X)은 확인. 자동입력방지 6자리 캡차와 사이트 렌더 실패로 제출 실패.'},
+          {s:'wait', t:'응모 조건으로 구독한 뉴스레터 3곳',
+           d:'강남라이프 · 바이오세이프티 · 데토리 (lk37***@naver.com 수신). 해지 여부만 정해 주시면 바로 처리합니다.'},
+          {s:'closed', t:'더-제주 포시즌 새해 소망 이벤트',
+           d:'11/29 23:59 마감으로 종료. 팔로우는 완료, 태그할 인스타 아이디가 없어 응모하지 못했습니다.'}
+        ]},
+        {label:'오늘 완료', items:[
+          {s:'done', t:'저녁 · 11건 추가 응모 (오늘 합계 21건)',
+           d:'한국관광공사 구석구석 만족도 조사(설문 100% 제출) · 영화진흥위원회 문화상품권 · 미에로화이바 · 삼성전자 갤럭시Z폴드8 · 상봉먹자골목 · 국립보건연구원 · 꽃문화플랫폼 · 공기마트 · 베베폼(이상 인스타 댓글) · 국가데이터처 네이버페이 10만 · 대한민국정부 장보기상품권(이상 유튜브).'},
+          {s:'done', t:'오전 · 11/30 마감 10건 완료',
+           d:'화성특례시 소식지 만족도 조사(치킨 2만 30명·커피 1만 200명) · 신용회복위원회×Daum 3종 · 놀꼬지 스타벅스 50명 · NCS 신세계 2만원 30명 · 화성에코투어 커피 · 시흥시정신건강복지센터 배스킨라빈스 100명 · 한국소비자원 온누리상품권 · 사랑의 달팽이 투썸 50명.'},
+          {s:'info', t:'제출 결과 · 캡처 보관',
+           d:'<a href="../downloads/hotdeal_results_20261130.md">downloads/hotdeal_results_20261130.md</a> · 캡처 downloads/hotdeal_20261130_captures/'}
+        ]},
+        {label:'이전 로그', items:[
+          {s:'done', t:'11/29 · 하루 30건 (오전 4 · 오후 12 · 저녁 14)',
+           d:'서울시농수산식품공사 커피 400명 · 한국노인인력개발원 200명 · 환경산업기술원 BHC 100명 · 경기연구원 70명 · 폴리덴트 · 퍼실 · 계양전기 · 코디세이 등.'},
+          {s:'done', t:'11/28 · 주말 마감 7건', d:'써모스 7L 보냉백 · 국민체육진흥공단 3건 · 스포츠토토 · 경남교육청 · 메트로시티.'},
+          {s:'done', t:'11/26~27 · 36건', d:'간편·네이버폼 14건 + 인스타 13건 + 인스타·폼 연계 9건 (퓨리얼 · 강다짐 · 식약처 · 쏠비치 진도 · 배민 · 올리브영 등).'},
+          {s:'info', t:'원본 응모 목록', d:'<a href="https://hotdeal-hunt.pages.dev/" target="_blank" rel="noopener">https://hotdeal-hunt.pages.dev/</a>'}
+        ]}
+      ]
+    },
+
+    blog: {
+      name:'네이버 블로그 2종',
+      short:'네이버 블로그 2종',
+      count:'39', unit:'편', tone:'blue',
+      lines:['팁 32+5 · 컨디션 7+6','매일 07:00·07:30'],
+      sub:'공개 39편 (팁인라이프 32 · 컨디션 7) · 임시저장 11편',
+      stats:[{k:'팁 공개',v:'32',u:'편'},{k:'컨디션 공개',v:'7',u:'편'},{k:'임시저장',v:'11',u:'편'}],
+      groups:[
+        {label:'팁인라이프 · blog.naver.com/tipinlife', items:[
+          {s:'info', t:'공개 32편 · 임시저장 5편 · 매일 07:00 루틴',
+           d:'<a href="https://blog.naver.com/tipinlife" target="_blank" rel="noopener">블로그 홈 열기</a> · 계정 dlrmssud12 · 목표 일 방문자 1만 명(홈판 노출)'},
+          {s:'done', t:'11/30 08:23~08:45 · 홈판용 4편 임시저장 (발행 없음)',
+           d:'연말정산 미리보기(꿀통 0.255) · 보검매직컬2(18.79) · 레그워머(0.832) · 천천히 강렬하게(0.39). 각 2,300자 이상, 사진 4장 교차, 해시태그 6개.'},
+          {s:'wait', t:'임시저장 5편 발행 여부',
+           d:'11/30 4편 + 이전 1편(발열내의). 발행 버튼은 누르지 않았습니다 — 발행은 직접 하시는 몫으로 남겨 뒀습니다.'},
+          {s:'done', t:'11/29 · PC 2단 레이아웃 + 위젯 개편',
+           d:'글 왼쪽·사이드바 오른쪽 전환, 상단 메뉴 정리, 블로그씨 질문 끔, 강남맛집·디너의여왕 위젯은 유지.'},
+          {s:'wait', t:'애드포스트 · 브랜드커넥트',
+           d:'애드포스트는 전월 UV/PV 부족으로 보류(방문자 지표 오른 뒤 재검수), 브랜드커넥트는 약관 동의·채널 인증이 남았습니다.'}
+        ]},
+        {label:'오늘의 컨디션 연구소 · blog.naver.com/lk37111', items:[
+          {s:'info', t:'공개 7편 · 임시저장 6편 · 매일 07:30 루틴',
+           d:'<a href="https://blog.naver.com/lk37111" target="_blank" rel="noopener">블로그 홈 열기</a> · 주소 변경 1회 가능(lk37111 유지 중) · 이웃 0명'},
+          {s:'done', t:'11/30 08:16~08:46 · 카테고리별 4편 임시저장',
+           d:'다리쥐나는이유(지수 2.88) · 저혈당증상(12.87) · 지간신경종(3.52) · 쇼펜하우어아포리즘(2.39). 전편 2,300~2,494자, 실사진 5~6장.'},
+          {s:'wait', t:'임시저장 6편 (11/30 4편 + 11/29 2편)',
+           d:'11/29 저장한 코골이고치는법 · 골반전방경사 2편이 아직 임시저장 상태입니다. 발행 여부만 정해 주세요.'},
+          {s:'done', t:'11/29 · 스킨 ‘라인’ 전환 + 2단 개편',
+           d:'팁인라이프와 같은 계열로 통일, 프로필·카테고리·검색을 오른쪽 사이드바로 이동.'},
+          {s:'wait', t:'배너 · 모바일 커버 이미지',
+           d:'팁인라이프는 707×220 배너(현재 966px 잘림), 두 블로그 모두 글자 없는 1080×460 모바일 커버가 필요합니다.'}
+        ]},
+        {label:'공개 글 바로가기', items:[
+          {s:'info', t:'오늘의 컨디션 연구소 공개 글',
+           d:'<a href="https://blog.naver.com/lk37111/224495269386" target="_blank" rel="noopener">렘수면 20%</a> · <a href="https://blog.naver.com/lk37111/224495269521" target="_blank" rel="noopener">라운드숄더</a> · <a href="https://blog.naver.com/lk37111/224495269637" target="_blank" rel="noopener">도둑맞은집중력</a>'}
+        ]}
+      ]
+    },
+
+    wait: {
+      name:'대기 · 확인 필요',
+      short:'대기·확인 필요',
+      count:'14', unit:'건', tone:'orange',
+      lines:['본인 결정 7 · 확인 7','항공권·CGV·쇼츠·해지'],
+      sub:'본인 결정 7건 · 진행·확인 7건',
+      stats:[{k:'본인 결정',v:'7',u:'건'},{k:'진행·확인',v:'7',u:'건'},{k:'최근 갱신',v:'21:57',u:''}],
+      groups:[
+        {label:'본인 결정이 필요합니다', items:[
+          {s:'wait', t:'네이버 블로그 임시저장 11편 발행 여부',
+           d:'팁인라이프 5편 + 컨디션 연구소 6편. 초안은 끝났고 발행 버튼만 남았습니다(발행은 직접).'},
+          {s:'wait', t:'후쿠오카 2027.01.08~11 · 4인 왕복 항공권',
+           d:'진에어 1,594,400원(1인 398,600) · 이스타 1,592,800원 · 에어부산 1,724,724원~. 바로 예매 / 에어부산 아침 출발 / 목표가 추적 중 선택이 필요합니다.'},
+          {s:'wait', t:'CGV 용산 12/5(토) 14시 전후 · 진격의 거인 4DX 2인',
+           d:'12/2~6 시간표 미오픈(12/1까지만 예매 가능). 오픈 모니터링 등록 여부, CGV 로그인 방법, 결제 수단이 아직 없습니다.'},
+          {s:'wait', t:'유튜브 쇼츠 ‘고양이 꾹꾹이’ 34.8초',
+           d:'완성본 전달 완료. 영상 확인과 업로드 날짜·시간만 정하면 예약 업로드합니다.'},
+          {s:'wait', t:'응모용 뉴스레터 3곳 해지',
+           d:'강남라이프 · 바이오세이프티 · 데토리. 계속 받을지 해지할지만 알려 주세요.'},
+          {s:'wait', t:'브랜드커넥트 가입 (애드포스트 재검수)',
+           d:'브랜드커넥트는 약관 동의 + 채널 인증, 애드포스트는 방문자 지표가 오른 뒤 재검수 제출 — 둘 다 본인 동의가 필요합니다.'},
+          {s:'wait', t:'컨디션 블로그 주소(lk37111) 변경 여부',
+           d:'주소 변경은 1회만 가능합니다. 지금은 lk37111 유지 중입니다.'}
+        ]},
+        {label:'진행 · 확인 중', items:[
+          {s:'wait', t:'애드센스 승인 결과 대기',
+           d:'pub-1644178607389031 · 11/25 검토 요청, ads.txt 승인됨, 정책 위반 0건. 승인 전까지는 트레이딩뷰 단일 주제 유지.'},
+          {s:'wait', t:'서치콘솔 · 크롤링됨–색인 안 됨 15건',
+           d:'색인 20 / 미색인 40(크롤링됨-미색인 15 · 404 21 · noindex 1 등). 트레이딩뷰 7편은 메타·robots 정상이라 내부 링크 보강이 다음 개선 지점입니다.'},
+          {s:'wait', t:'서치콘솔 404 21건 · 옛 글 301 처리',
+           d:'삭제된 옛 글(엑셀·PPT·LNG·반도체 등)은 건별 지정이 필요해 일괄 301을 아직 넣지 않았습니다. 7건은 실제 301 확인 완료.'},
+          {s:'wait', t:'한글 슬러그 4편 영문 교체',
+           d:'ID 271 전략 테스터 · 270 파인 스크립트 · 272 웹훅 · 263 스크리너. 교체하면 301을 함께 걸어야 합니다.'},
+          {s:'wait', t:'무료응모 보류 4건',
+           d:'모두의 광장 2건 · NH농협생명 · 성평등가족부 — 본인인증·캡차 때문에 멈춰 있습니다.'},
+          {s:'wait', t:'배너 707×220 · 모바일 커버 1080×460 원본',
+           d:'이미지 원본만 있으면 바로 교체합니다. 지금은 배너 오른쪽 잘림과 모바일 글자 겹침이 남아 있습니다.'},
+          {s:'wait', t:'WP-Cron 예약 지연 대책',
+           d:'트래픽이 적으면 예약이 10분 안팎 밀립니다. 매일 10:00 루틴 첫 단계에서 놓친 예약 글을 복구하고 있습니다(현재 0편).'}
+        ]}
+      ]
+    },
+
+    wp: {
+      name:'워드프레스 · 애드센스',
+      short:'워드프레스·애드센스',
+      count:'24', unit:'편', tone:'violet',
+      lines:['매일 10:00 발행·색인','Rank Math 63~77점'],
+      sub:'theinformationinthestock.co.kr · 애드센스 검토 중',
+      stats:[{k:'공개 글',v:'24',u:'편'},{k:'예약 놓침',v:'0',u:'편'},{k:'애드센스',v:'검토',u:''}],
+      groups:[
+        {label:'최근 발행', items:[
+          {s:'done', t:'11/30 10:33 · 트레이딩뷰 슈퍼트렌드 설정법 (ID 387)',
+           d:'공백 제외 3,685자 · Rank Math 74점 · 실제 UI 캡처 2장 · 색인 요청 1건 + 사이트맵 재제출(25 URL).<br><a href="https://theinformationinthestock.co.kr/tradingview-supertrend-guide/" target="_blank" rel="noopener">글 열기</a>'},
+          {s:'done', t:'11/29 10:45 · 트레이딩뷰 경제 캘린더 사용법 (ID 383)',
+           d:'2,827자 · 72점 · 예약 놓침 3편(263·272·285) 복구 공개 후 색인 4건.<br><a href="https://theinformationinthestock.co.kr/tradingview-economic-calendar-guide/" target="_blank" rel="noopener">글 열기</a> · <a href="https://theinformationinthestock.co.kr/tradingview-compare-relative-strength/" target="_blank" rel="noopener">차트 비교(복구)</a>'},
+          {s:'done', t:'11/28 10:50 · 페이퍼 트레이딩 (ID 376)',
+           d:'2,763자 · 73점 · VWAP·OBV(ID 283) 복구 · 색인 2건.<br><a href="https://theinformationinthestock.co.kr/tradingview-paper-trading-guide/" target="_blank" rel="noopener">글 열기</a> · <a href="https://theinformationinthestock.co.kr/tradingview-vwap-obv-guide/" target="_blank" rel="noopener">VWAP·OBV</a>'}
+        ]},
+        {label:'애드센스 · 검색 노출', items:[
+          {s:'wait', t:'애드센스 승인 대기 (11/25 검토 요청)',
+           d:'ads.txt 승인됨 · 소유권 확인 완료 · 정책 위반 0건 · 필수 페이지 4개(about·contact·privacy·disclaimer) 연결 완료.'},
+          {s:'wait', t:'색인 20 / 미색인 40',
+           d:'크롤링됨-색인 안 됨 15건 · 404 21건 · noindex 1 · robots 1. 트레이딩뷰 7편은 기술 오류가 아니라 품질 판단으로 보여 내부 링크 보강을 진행합니다.'},
+          {s:'info', t:'글 규격', d:'공백 제외 2,500자 이상 · H2 4~5 + 표·목록·FAQ · Rank Math 70점 이상 · 영문 슬러그 · 내부 링크 3 + 공식 링크 1 · 투자 유의 문구.'}
+        ]},
+        {label:'주요 URL', items:[
+          {s:'info', t:'사이트 · 최근 글',
+           d:'<a href="https://theinformationinthestock.co.kr/" target="_blank" rel="noopener">블로그 홈</a> · <a href="https://theinformationinthestock.co.kr/tradingview-supertrend-guide/" target="_blank" rel="noopener">11/30 슈퍼트렌드</a> · <a href="https://theinformationinthestock.co.kr/tradingview-economic-calendar-guide/" target="_blank" rel="noopener">11/29 경제 캘린더</a>'}
+        ]}
+      ]
+    }
+  };
+
+  var grid = document.getElementById('grid');
+  var detail = document.getElementById('detail');
+  var dTitle = document.getElementById('dTitle');
+  var dSub = document.getElementById('dSub');
+  var dStats = document.getElementById('dStats');
+  var dBody = document.getElementById('dBody');
+  var qInput = document.getElementById('q');
+  var tabsEl = document.getElementById('tabs');
+
+  var state = { key:null, tab:'all', q:'' };
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  /* ---- 홈 카드 ---- */
+  function renderGrid(){
+    var html = '';
+    DATA.order.forEach(function(key){
+      var d = DATA[key];
+      html += '<button class="card c-' + d.tone + '" data-go="' + key + '" aria-label="' + esc(d.short) + ' 상세 열기">'
+        + '<span class="top"><span class="name">' + esc(d.name) + '</span><span class="more">열기 ›</span></span>'
+        + '<span class="num">' + esc(d.count) + '<small>' + esc(d.unit) + '</small></span>'
+        + '<span class="lines">' + d.lines.map(function(l){ return '<span class="ln">' + esc(l) + '</span>'; }).join('') + '</span>'
+        + '</button>';
+    });
+    grid.innerHTML = html;
+  }
+
+  /* ---- 상세 ---- */
+  function renderDetail(){
+    var d = DATA[state.key];
+    if(!d) return;
+    dTitle.textContent = d.name;
+    dSub.textContent = d.sub;
+    dStats.innerHTML = d.stats.map(function(s){
+      return '<div class="ds"><div class="k">' + esc(s.k) + '</div><div class="v">' + esc(s.v)
+        + (s.u ? '<small>' + esc(s.u) + '</small>' : '') + '</div></div>';
+    }).join('');
+
+    var q = state.q.trim().toLowerCase();
+    var html = '';
+    var shown = 0;
+
+    d.groups.forEach(function(g){
+      var rows = g.items.filter(function(it){
+        if(state.tab === 'wait' && it.s !== 'wait') return false;
+        if(state.tab === 'done' && it.s !== 'done') return false;
+        if(q){
+          var hay = (it.t + ' ' + it.d).toLowerCase();
+          if(hay.indexOf(q) < 0) return false;
+        }
+        return true;
+      });
+      if(!rows.length) return;
+      html += '<div class="grp"><i></i>' + esc(g.label) + '</div>';
+      rows.forEach(function(it){
+        shown++;
+        var label = it.s === 'wait' ? '대기' : it.s === 'done' ? '완료' : it.s === 'closed' ? '마감' : '참고';
+        html += '<div class="row"><span class="bdg b-' + it.s + '">' + label + '</span>'
+          + '<div class="t">' + esc(it.t) + '</div>'
+          + '<div class="d">' + it.d + '</div></div>';
+      });
+    });
+
+    if(!shown) html = '<div class="empty">조건에 맞는 항목이 없습니다.</div>';
+    html += '<p class="dnote">갱신 2026-11-30 21:57 KST · 링크는 새 창에서 열립니다</p>';
+    dBody.innerHTML = html;
+
+    // 탭 카운트
+    var counts = {all:0, wait:0, done:0};
+    d.groups.forEach(function(g){ g.items.forEach(function(it){
+      counts.all++;
+      if(it.s === 'wait') counts.wait++;
+      if(it.s === 'done') counts.done++;
+    });});
+    Array.prototype.forEach.call(tabsEl.children, function(btn){
+      var k = btn.getAttribute('data-tab');
+      btn.textContent = (k === 'all' ? '전체' : k === 'wait' ? '대기' : '완료') + ' ' + counts[k];
+      btn.classList.toggle('on', k === state.tab);
+    });
+  }
+
+  function openDetail(key){
+    if(!DATA[key]) return;
+    state.key = key;
+    state.tab = 'all';
+    state.q = '';
+    qInput.value = '';
+    detail.hidden = false;
+    dBody.scrollTop = 0;
+    renderDetail();
+  }
+
+  function closeDetail(){
+    detail.hidden = true;
+    state.key = null;
+  }
+
+  function route(){
+    var key = (location.hash || '').replace('#','');
+    if(DATA[key]) openDetail(key);
+    else closeDetail();
+  }
+
+  function go(key){ location.hash = key; }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-go]') : null;
+    if(t){ e.preventDefault(); go(t.getAttribute('data-go')); }
+  });
+
+  qInput.addEventListener('input', function(){
+    state.q = qInput.value;
+    renderDetail();
+  });
+
+  tabsEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.tab') : null;
+    if(!b) return;
+    state.tab = b.getAttribute('data-tab');
+    renderDetail();
+  });
+
+  document.getElementById('back').addEventListener('click', function(){
+    if(location.hash){
+      if(history.length > 1) history.back();
+      else location.hash = '';
+    } else {
+      closeDetail();
+    }
+  });
+
+  window.addEventListener('hashchange', route);
+
+  renderGrid();
+  route();
+})();
+</script>
+</body>
+</html>
