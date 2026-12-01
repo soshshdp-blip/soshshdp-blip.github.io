@@ -344,7 +344,7 @@ const PARTS = {
     segs:[{w:1,c:'#10b981'},{w:1,c:'#34d399'},{w:1,c:'#10b981'},{w:1,c:'#34d399'}],
     legend:[['#10b981','가동 4'],['#34d399','자동 루틴 3']],
     done:[
-      {t:'4개 파트 하루 작업 마감', d:'팁인라이프·컨디션 각 <b>4편 임시저장</b>, 워드프레스 <b>1편 발행</b>, 무료응모 <b>30건 응모</b>'},
+      {t:'4개 파트 하루 작업 마감', d:'팁인라이프·컨디션 각 <b>4편 임시저장</b>, 워드프레스 <b>2편 예약(15:00·내일 08:00)</b>, 무료응모 <b>30건 응모</b>'},
       {t:'두 네이버 블로그 레이아웃·위젯 개편', d:'PC 2단 전환 · 상단 메뉴 정리 · 블로그씨 질문 끔 · 타이틀 겹침 제거'}
     ],
     wait:[
@@ -418,34 +418,34 @@ const PARTS = {
   wp: {
     name:'워드프레스', kicker:'WORDPRESS · theinformationinthestock.co.kr', avatar:'📈',
     title:'주식 블로그 · 트레이딩뷰',
-    sub:'공개 25편 · 301 리디렉션 20건이에요',
+    sub:'공개 25편 · 예약 2편 · 301 리디렉션 21건이에요',
     goal:'목표 <b>애드센스 승인 + 일 방문자 1만 명</b>',
-    stats:[{k:'공개 글',v:'25',u:'편'},{k:'301 리디렉션',v:'20',u:'건',c:'g'},{k:'애드센스',v:'검토 중',c:'b'}],
-    segs:[{w:25,c:'#10b981'}],
-    legend:[['#10b981','공개 25편 · 301 20건']],
+    stats:[{k:'공개 글',v:'25',u:'편'},{k:'예약 글',v:'2',u:'편',c:'b'},{k:'301 리디렉션',v:'21',u:'건',c:'g'}],
+    segs:[{w:25,c:'#10b981'},{w:2,c:'#6366f1'}],
+    legend:[['#10b981','공개 25편'],['#6366f1','예약 2편']],
     done:[
+      {t:'12/02 2편 예약 (오늘 15:00 · 내일 08:00)', d:'트레이딩뷰 시간 설정 3가지(ID 416 · 공백 제외 4,077자 · 71점) · 트레이딩뷰 차트 종류 5가지(ID 417 · 3,223자 · 71점) · 실제 UI 캡처 각 2장 · 예약 상태로만 저장'},
+      {t:'하루 2편 예약 루틴으로 변경', d:'06:30 작성·08:00·15:00 예약 발행, 15:15 발행 확인·복구·색인 요청 2회 실행'},
+      {t:'hbm 404 → 홈 301', d:'옛 글 /hbm고대역폭메모리…/ → 홈 301 확인 · 리디렉션 총 21건'},
       {t:'12/01 로그 스케일 발행', d:'트레이딩뷰 로그 스케일 사용법(ID 406) · 공백 제외 3,207자 · Rank Math 74점 · 실제 UI 캡처 2장(로그/선형) · 색인 요청 1건 + 사이트맵 재제출'},
       {t:'미색인 7편 내부링크 보강', d:'파인 스크립트·렌코·멀티 차트·ATR·피보나치·매물대·MACD에 색인된 글 3~5곳씩 연결 · 잘못 걸린 링크 8건 수정'},
-      {t:'404 옛 글 17건 홈 301', d:'엑셀·노션·PPT·PDF·반도체·이차전지·LNG·위성·ISA 등 17개 URL 전부 301 → 200 확인 · 봇·미디어·살아 있는 글은 제외'},
-      {t:'한글 슬러그 4편 영문 교체', d:'270 pine-script-v5 · 271 strategy-tester · 272 webhook-api · 263 stock-screener · 옛 주소 Rank Math 301'},
-      {t:'색인 요청 4건 + 사이트맵 재제출', d:'새 영문 URL 4편 URL 검사 → 색인 생성 요청 · post-sitemap.xml 재제출'}
+      {t:'404 옛 글 17건 홈 301', d:'엑셀·노션·PPT·PDF·반도체·이차전지·LNG·위성·ISA 등 17개 URL 전부 301 → 200 확인 · 봇·미디어·살아 있는 글은 제외'}
     ],
     wait:[
+      {t:'12/02 15:00 · 12/03 08:00 예약 발행 확인', d:'15:15 실행에서 공개 여부 확인 후 예약 놓침이면 즉시 복구 + 색인 요청'},
       {t:'애드센스 승인 결과 대기', d:'pub-1644178607389031 · 11/25 검토 요청 · Ads.txt 승인 · 정책 위반 0건'},
-      {t:'서치콘솔 「수정 결과 확인」', d:'301 규칙 20건 반영 · 서치콘솔에서 수정 결과 확인을 눌러 재크롤링 요청 필요'},
-      {t:'미색인 7편 재크롤링 대기', d:'내부 링크 보강 후 구글 재방문을 기다리는 중 · 색인 20 / 미색인 40'},
-      {t:'서치콘솔 개별 속성 20여 개 정리', d:'글 URL이 개별 속성·사이트맵 경로로 등록된 항목 정리(미실행)'}
+      {t:'서치콘솔 「수정 결과 확인」', d:'301 규칙 21건 반영 · 서치콘솔에서 수정 결과 확인을 눌러 재크롤링 요청 필요'},
+      {t:'미색인 7편 재크롤링 대기', d:'내부 링크 보강 후 구글 재방문을 기다리는 중 · 색인 20 / 미색인 40'}
     ],
     links:[
       {l:'블로그 홈',u:'https://theinformationinthestock.co.kr/'},
+      {l:'12/02 15:00 시간 설정',u:'https://theinformationinthestock.co.kr/tradingview-timezone-kst-settings/'},
+      {l:'12/03 08:00 차트 종류',u:'https://theinformationinthestock.co.kr/tradingview-chart-types-guide/'},
       {l:'12/01 로그 스케일',u:'https://theinformationinthestock.co.kr/tradingview-log-scale-guide/'},
-      {l:'파인 스크립트 (새 슬러그)',u:'https://theinformationinthestock.co.kr/tradingview-pine-script-v5-guide/'},
-      {l:'전략 테스터 (새 슬러그)',u:'https://theinformationinthestock.co.kr/tradingview-strategy-tester-backtest-guide/'},
-      {l:'렌코 차트',u:'https://theinformationinthestock.co.kr/tradingview-renko-chart-guide/'},
       {l:'11/29 경제 캘린더',u:'https://theinformationinthestock.co.kr/tradingview-economic-calendar-guide/'}
     ],
-    routine:{t:'매일 10:00', d:'트레이딩뷰 SEO 글 1편 발행 + 색인 요청'},
-    updated:'최종 갱신 2026-12-01 10:55'
+    routine:{t:'매일 06:30 · 15:15', d:'트레이딩뷰 SEO 글 2편 작성해 08:00·15:00 예약 → 발행 확인·색인 요청'},
+    updated:'최종 갱신 2026-12-02 08:35'
   },
   free: {
     name:'무료응모', kicker:'INSTAGRAM · lilyoung3238', avatar:'🎁',
