@@ -32,10 +32,10 @@
 <div class="wrap">
   <div class="head">
     <h1>📈 워드프레스 주식블로그 작업현황</h1>
-    <div class="meta">사이트: theinformationinthestock.co.kr · 목표: 애드센스 승인 + 일 방문자 1만 명 · 최종 갱신: 2026-12-04 06:47</div>
+    <div class="meta">사이트: theinformationinthestock.co.kr · 목표: 애드센스 승인 + 일 방문자 1만 명 · 최종 갱신: 2026-12-04 08:40</div>
     <div class="grid">
-      <div class="stat"><div class="k">공개 글</div><div class="v">28편</div></div>
-      <div class="stat"><div class="k">예약 글</div><div class="v">3편</div></div>
+      <div class="stat"><div class="k">공개 글</div><div class="v">29편</div></div>
+      <div class="stat"><div class="k">예약 글</div><div class="v">2편</div></div>
       <div class="stat"><div class="k">301 리디렉션</div><div class="v">22건</div></div>
       <div class="stat"><div class="k">애드센스</div><div class="v">검토 중</div></div>
     </div>
@@ -48,8 +48,12 @@
       <div class="desc"><a href="https://theinformationinthestock.co.kr/?p=436" target="_blank">전력 인프라 투자 수혜주 5단계: 대한전선·변압기·전선 밸류체인</a>(ID 436, 12/04 15:00, 공백 제외 3,708자, Rank Math 71점) · <a href="https://theinformationinthestock.co.kr/?p=437" target="_blank">상장폐지 절차 5단계와 정리매매 7일: 사유별로 달라지는 결과</a>(ID 437, 12/05 08:00, 3,334자, 68점). 둘 다 <b>예약(Scheduled)</b> 확인. 근거: 구글 트렌드 대한민국 비즈니스·금융 24시간(12/04 06:38)에서 「대한전선」 1만+·+1,000% 급상승(18시간 전 시작, 관련 뉴스 “美 전력 인프라 투자 가속화 기대…전력기기주 강세”), 「상장폐지」 5천+·+1,000%(에스아이리소스 기업심사위원회 상장폐지 의결 보도).</div>
     </div>
     <div class="item">
-      <span class="badge wait">예약</span><span class="title">예약 발행 대기 3편 — 12/04 08:00 · 12/04 15:00 · 12/05 08:00</span>
-      <div class="desc">WP-Cron이 방문자 기반이라 예약이 밀릴 수 있습니다. 08:00 글이 08:15까지 <code>future</code>로 남아 있으면 즉시 공개 복구 + 색인 요청이 필요합니다. 대상: ID 426 트레이딩뷰 무료 플랜 제한(12/04 08:00) · ID 436 전력 인프라 투자(12/04 15:00) · ID 437 상장폐지(12/05 08:00). 지난 이틀은 ID 417(08:35까지)·ID 425(15:00까지)가 <code>future</code>로 멈춰 있어 복구했습니다.</div>
+      <span class="badge wait">예약</span><span class="title">예약 발행 대기 2편 — 12/04 15:00 · 12/05 08:00</span>
+      <div class="desc">WP-Cron이 방문자 기반이라 예약이 밀릴 수 있습니다. 15:00 글이 15:15까지 <code>future</code>로 남아 있으면 즉시 공개 복구 + 색인 요청이 필요합니다(오늘 08:00 ID 426도 08:34까지 <code>future</code>여서 복구했습니다). 대상: ID 436 전력 인프라 투자(12/04 15:00) · ID 437 상장폐지(12/05 08:00).</div>
+    </div>
+    <div class="item">
+      <span class="badge done">해결</span><span class="title">08:00 예약글 공개 복구 — 트레이딩뷰 무료 플랜 제한 5가지 (12/04 08:36)</span>
+      <div class="desc"><a href="https://theinformationinthestock.co.kr/tradingview-free-plan-limits/" target="_blank">트레이딩뷰 무료 플랜 제한 5가지와 해결법: 지표 2개·차트 1개</a>(ID 426)가 08:34까지 <code>future</code>에 멈춰 공개 URL이 404였습니다. REST <code>publish</code>로 즉시 공개 → HTTP 200 · canonical 정상 · <code>index, follow</code> · 공개일시 2026-12-04 08:00. 편집기에서 저장 1회로 사이트맵 반영(<code>post-sitemap.xml</code> 30 URL, lastmod 12/04 08:36), Rank Math <b>73점</b>. 서치콘솔 <b>색인 생성 요청됨</b> + 사이트맵 재제출(제출·마지막 읽음 2026. 12. 4., 발견 30).</div>
     </div>
     <div class="item">
       <span class="badge done">해결</span><span class="title">15:00 예약글 공개 복구 — 트레이딩뷰 시간 설정 3가지 (12/02 15:21)</span>
@@ -95,6 +99,10 @@
 
   <div class="sec">
     <h2>✅ 최근 작업 로그</h2>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">2026-12-04 08:40 · 08:00 예약글(ID 426) 공개 복구 + 색인 생성 요청 + 사이트맵 재제출</span>
+      <div class="desc">① <a href="https://theinformationinthestock.co.kr/tradingview-free-plan-limits/" target="_blank">트레이딩뷰 무료 플랜 제한 5가지와 해결법: 지표 2개·차트 1개</a>(ID 426)이 08:00 예약 시각에 <code>future</code> 상태로 남아 공개 URL <code>/tradingview-free-plan-limits/</code>가 <b>404</b>였습니다(WP-Cron 지연). REST API <code>publish</code>로 즉시 공개 — 공개일시 2026-12-04 08:00 유지, 수정 08:34:23, 공개 URL <b>HTTP 200</b>(104KB) · canonical 정상 · <code>index, follow</code>. ② 관리자 편집기에서 저장(Update) 1회 실행(알림 “글 업데이트 되었습니다”, 수정 08:36:25) → <code>post-sitemap.xml</code>에 해당 URL 반영(<b>30 URL</b>, <code>lastmod</code> 2026-12-04T08:36:25+09:00). Rank Math <b>73점</b>. ③ 본문 이미지 2장(<code>pricing_table_ind1</code>·<code>tv_ind_search_macd</code>) 모두 HTTP 200(57KB·139KB) — 깨진 이미지 없음. ④ 서치콘솔 URL 검사 → <b>색인 생성 요청됨</b>(“우선순위 크롤링 대기열에 추가되었습니다”). ⑤ <code>post-sitemap.xml</code> 재제출 — 제출·마지막 읽은 날짜 2026. 12. 4., 상태 성공, 발견 페이지 <b>29 → 30</b>. 캡처: <code>worklogs/captures/2026-12-04-gsc-426/</code>.</div>
+    </div>
     <div class="item">
       <span class="badge done">완료</span><span class="title">2026-12-04 06:47 · 구글 트렌드 기반 2편 예약(12/04 15:00 · 12/05 08:00) + 예약 놓침 0건 확인</span>
       <div class="desc">① 관리자 점검: 전체 86편 = 발행 28 · 예약 3 · 비공개 55, 임시글 0 · <b>예약 놓침 0건</b>. 12/04 08:00 ID 426(트레이딩뷰 무료 플랜 제한) 예약 대기 정상. ② 구글 트렌드(대한민국 · 비즈니스 및 금융 · 지난 24시간, 12/04 06:38) — 「대한전선」 1만+·+1,000%(18시간 전 시작), 「주가」 5만+, 「메모리 부족」 2천+, 「상장폐지」 5천+·+1,000%, 「삼성전기」 1천+, 「인수 합병」 1천+·+700%. ③ 새 글 1편 <a href="https://theinformationinthestock.co.kr/?p=436" target="_blank">전력 인프라 투자 수혜주 5단계: 대한전선·변압기·전선 밸류체인</a>(ID 436, 12/04 15:00 예약, 공백 제외 <b>3,708자</b>, Rank Math <b>71점</b>, H2 5·H3 3·표 1·목록 2·FAQ 3, 내부 3·외부 2, 메타 135자, 태그 5) · 2편 <a href="https://theinformationinthestock.co.kr/?p=437" target="_blank">상장폐지 절차 5단계와 정리매매 7일: 사유별로 달라지는 결과</a>(ID 437, 12/05 08:00 예약, <b>3,334자</b>, <b>68점</b>, H2 5·H3 3·표 1·목록 2·FAQ 3, 내부 3·외부 1, 메타 122자, 태그 5). ④ 이미지: 트레이딩뷰 대한전선 1년 일봉 캡처(1920×993) · 거래정지·관리종목 표시된 코스닥 종목 시세 화면(1498×616), 둘 다 실제 캡처·Alt에 포커스 키워드·특성이미지 설정. ⑤ 두 편 모두 관리자 편집기에서 저장해 Rank Math 점수를 산출하고 예약 상태·예약일시를 재확인했습니다.</div>
@@ -158,7 +166,7 @@
         <a href="https://theinformationinthestock.co.kr/tradingview-timezone-kst-settings/" target="_blank">12/02 시간 설정</a> ·
         <a href="https://theinformationinthestock.co.kr/tradingview-chart-types-guide/" target="_blank">12/03 차트 종류</a> ·
         <a href="https://theinformationinthestock.co.kr/philadelphia-semiconductor-index-tradingview/" target="_blank">12/03 필라델피아 반도체 지수</a> ·
-        <a href="https://theinformationinthestock.co.kr/?p=426" target="_blank">12/04 무료 플랜 제한(예약)</a> ·
+        <a href="https://theinformationinthestock.co.kr/tradingview-free-plan-limits/" target="_blank">12/04 무료 플랜 제한</a> ·
         <a href="https://theinformationinthestock.co.kr/?p=436" target="_blank">12/04 전력 인프라 투자(예약)</a> ·
         <a href="https://theinformationinthestock.co.kr/?p=437" target="_blank">12/05 상장폐지(예약)</a> ·
         <a href="https://theinformationinthestock.co.kr/tradingview-economic-calendar-guide/" target="_blank">11/29 경제 캘린더</a> ·
