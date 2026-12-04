@@ -32,11 +32,11 @@
 <div class="wrap">
   <div class="head">
     <h1>📈 워드프레스 주식블로그 작업현황</h1>
-    <div class="meta">사이트: theinformationinthestock.co.kr · 목표: 애드센스 승인 + 일 방문자 1만 명 · 최종 갱신: 2026-12-04 08:40</div>
+    <div class="meta">사이트: theinformationinthestock.co.kr · 목표: 애드센스 승인 + 일 방문자 1만 명 · 최종 갱신: 2026-12-04 15:35</div>
     <div class="grid">
-      <div class="stat"><div class="k">공개 글</div><div class="v">29편</div></div>
-      <div class="stat"><div class="k">예약 글</div><div class="v">2편</div></div>
-      <div class="stat"><div class="k">301 리디렉션</div><div class="v">22건</div></div>
+      <div class="stat"><div class="k">공개 글</div><div class="v">30편</div></div>
+      <div class="stat"><div class="k">예약 글</div><div class="v">1편</div></div>
+      <div class="stat"><div class="k">301 리디렉션</div><div class="v">23건</div></div>
       <div class="stat"><div class="k">애드센스</div><div class="v">검토 중</div></div>
     </div>
   </div>
@@ -45,11 +45,19 @@
     <h2>⏳ 대기 / 확인 필요</h2>
     <div class="item">
       <span class="badge done">등록</span><span class="title">구글 트렌드 기반 2편 예약 등록 (12/04 06:45)</span>
-      <div class="desc"><a href="https://theinformationinthestock.co.kr/?p=436" target="_blank">전력 인프라 투자 수혜주 5단계: 대한전선·변압기·전선 밸류체인</a>(ID 436, 12/04 15:00, 공백 제외 3,708자, Rank Math 71점) · <a href="https://theinformationinthestock.co.kr/?p=437" target="_blank">상장폐지 절차 5단계와 정리매매 7일: 사유별로 달라지는 결과</a>(ID 437, 12/05 08:00, 3,334자, 68점). 둘 다 <b>예약(Scheduled)</b> 확인. 근거: 구글 트렌드 대한민국 비즈니스·금융 24시간(12/04 06:38)에서 「대한전선」 1만+·+1,000% 급상승(18시간 전 시작, 관련 뉴스 “美 전력 인프라 투자 가속화 기대…전력기기주 강세”), 「상장폐지」 5천+·+1,000%(에스아이리소스 기업심사위원회 상장폐지 의결 보도).</div>
+      <div class="desc"><a href="https://theinformationinthestock.co.kr/power-infrastructure-investment-value-chain/" target="_blank">전력 인프라 투자 수혜주 5단계: 대한전선·변압기·전선 밸류체인</a>(ID 436, 12/04 15:00 <b>공개 완료</b>, 공백 제외 3,708자, Rank Math 71점) · <a href="https://theinformationinthestock.co.kr/?p=437" target="_blank">상장폐지 절차 5단계와 정리매매 7일: 사유별로 달라지는 결과</a>(ID 437, 12/05 08:00 예약, 3,334자, 68점). 근거: 구글 트렌드 대한민국 비즈니스·금융 24시간(12/04 06:38)에서 「대한전선」 1만+·+1,000% 급상승(18시간 전 시작, 관련 뉴스 “美 전력 인프라 투자 가속화 기대…전력기기주 강세”), 「상장폐지」 5천+·+1,000%(에스아이리소스 기업심사위원회 상장폐지 의결 보도).</div>
     </div>
     <div class="item">
-      <span class="badge wait">예약</span><span class="title">예약 발행 대기 2편 — 12/04 15:00 · 12/05 08:00</span>
-      <div class="desc">WP-Cron이 방문자 기반이라 예약이 밀릴 수 있습니다. 15:00 글이 15:15까지 <code>future</code>로 남아 있으면 즉시 공개 복구 + 색인 요청이 필요합니다(오늘 08:00 ID 426도 08:34까지 <code>future</code>여서 복구했습니다). 대상: ID 436 전력 인프라 투자(12/04 15:00) · ID 437 상장폐지(12/05 08:00).</div>
+      <span class="badge wait">예약</span><span class="title">예약 발행 대기 1편 — 12/05 08:00 (ID 437 상장폐지)</span>
+      <div class="desc">WP-Cron이 방문자 기반이라 예약이 밀릴 수 있습니다. 12/05 08:00 글이 08:15까지 <code>future</code>로 남아 있으면 즉시 공개 복구 + 색인 요청이 필요합니다 — 12/02 416 · 12/03 417 · 12/04 426·436 이 모두 예약 시각에 자동 공개되지 않아 복구했습니다.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">해결</span><span class="title">15:00 예약글 공개 복구 — 전력 인프라 투자 수혜주 5단계 (12/04 15:27)</span>
+      <div class="desc"><a href="https://theinformationinthestock.co.kr/power-infrastructure-investment-value-chain/" target="_blank">전력 인프라 투자 수혜주 5단계: 대한전선·변압기·전선 밸류체인</a>(ID 436)가 15:21까지 <code>future</code>에 멈춰 공개 URL이 404였습니다(WP-Cron 지연). REST <code>publish</code>로 즉시 공개 → 공개일시 2026-12-04 15:00 유지 · <b>HTTP 200</b>(106KB) · canonical 정상 · <code>index, follow</code> · H1·BlogPosting 스키마 정상 · 내부 링크 전부 200. 공백 제외 <b>3,708자</b>, <b>Rank Math 71점</b>, 특성이미지 설정. 편집기 저장 1회로 <code>post-sitemap.xml</code> <b>31 URL</b> 반영 · 서치콘솔 <b>색인 생성 요청됨</b> + 사이트맵 재제출. 캡처: <code>worklogs/captures/2026-12-04-gsc-436/</code>.</div>
+    </div>
+    <div class="item">
+      <span class="badge done">해결</span><span class="title">404 옛 글 잘린 슬러그 8건 → 홈 301 (12/04 15:25)</span>
+      <div class="desc">404 모니터에서 봇 스캔을 제외한 실제 404 8건(공작기계·주식 포트폴리오 MDD·재무상태표·반도체 유리기판·차세대 D램 4F2·무형자산 개발비·반도체 8대 공정·구글 스프레드시트 IMPORTRANGE — 모두 옛 비공개 글의 잘린 한글 슬러그, 12/4 14:23·13:22·09:44 재유입)을 하나의 리디렉션 묶음으로 <b>301 → 홈</b> 처리했습니다. 8개 URL 모두 <code>301 → https://theinformationinthestock.co.kr/</code> 응답 확인. 리디렉션 22 → <b>23건</b>.</div>
     </div>
     <div class="item">
       <span class="badge done">해결</span><span class="title">08:00 예약글 공개 복구 — 트레이딩뷰 무료 플랜 제한 5가지 (12/04 08:36)</span>
@@ -99,6 +107,10 @@
 
   <div class="sec">
     <h2>✅ 최근 작업 로그</h2>
+    <div class="item">
+      <span class="badge done">완료</span><span class="title">2026-12-04 15:35 · 15:00 예약글(ID 436) 공개 복구 + 색인 생성 요청 + 404 8건 홈 301</span>
+      <div class="desc">① 목록 점검(15:21): 전체 86편 = 발행 29 · 예약 2 · 비공개 55, 임시글 0. ID 436이 <code>status: future</code>, <code>date: 2026-12-04T15:00:00</code>으로 남아 공개 URL <code>/power-infrastructure-investment-value-chain/</code>이 404였습니다(WP-Cron 지연, 416·417·425·426에 이어 연속). <b>예약 놓침(Missed schedule)</b>과 같은 상태로 판단해 즉시 공개 복구. ② REST API <code>publish</code>로 공개 — 공개일시 2026-12-04 15:00 유지, 수정 15:21:11, 공개 URL <b>HTTP 200</b>(106KB) · canonical 정상 · <code>index, follow</code> · H1 「전력 인프라 투자 수혜주 5단계: 대한전선·변압기·전선 밸류체인」 · BlogPosting 스키마 · 본문 내부 링크(필라델피아 반도체 지수·무료 플랜 제한·멀티 차트·스크리너·차트 종류·시간 설정·차트 비교) 전부 200. ③ 관리자 편집기에서 저장(Update) 1회 실행(알림 “글 업데이트 되었습니다”) → <code>post-sitemap.xml</code>이 <b>30 → 31 URL</b>로 갱신되며 새 글 반영(<code>lastmod</code> 2026-12-04T06:21:52Z). 공백 제외 <b>3,708자</b>, <b>Rank Math 71/100</b>(포커스 키워드 ‘전력 인프라 투자’, 내부 링크 3 · 외부 2, 특성이미지 설정, 태그 5). ④ 서치콘솔 URL 검사 → “URL이 Google에 등록되어 있지 않음” → <b>색인 생성 요청됨</b>(“우선순위 크롤링 대기열에 추가되었습니다”). ⑤ <code>post-sitemap.xml</code> <b>재제출</b>(“사이트맵이 제출됨”, 상태 성공). ⑥ 404 모니터 67건 점검 — 봇 스캔(<code>.env</code>·<code>wp-plain.php</code>·<code>alfacgiapi</code> 등)과 이미 200이 된 <code>tradingview-free-plan-limits</code>를 제외한 실제 404 8건을 홈 301로 정리(8개 URL 301 확인, 리디렉션 23건). ⑦ ID 437(12/05 08:00 상장폐지)은 <code>future</code> 정상 대기. 캡처: <code>worklogs/captures/2026-12-04-gsc-436/</code>.</div>
+    </div>
     <div class="item">
       <span class="badge done">완료</span><span class="title">2026-12-04 08:40 · 08:00 예약글(ID 426) 공개 복구 + 색인 생성 요청 + 사이트맵 재제출</span>
       <div class="desc">① <a href="https://theinformationinthestock.co.kr/tradingview-free-plan-limits/" target="_blank">트레이딩뷰 무료 플랜 제한 5가지와 해결법: 지표 2개·차트 1개</a>(ID 426)이 08:00 예약 시각에 <code>future</code> 상태로 남아 공개 URL <code>/tradingview-free-plan-limits/</code>가 <b>404</b>였습니다(WP-Cron 지연). REST API <code>publish</code>로 즉시 공개 — 공개일시 2026-12-04 08:00 유지, 수정 08:34:23, 공개 URL <b>HTTP 200</b>(104KB) · canonical 정상 · <code>index, follow</code>. ② 관리자 편집기에서 저장(Update) 1회 실행(알림 “글 업데이트 되었습니다”, 수정 08:36:25) → <code>post-sitemap.xml</code>에 해당 URL 반영(<b>30 URL</b>, <code>lastmod</code> 2026-12-04T08:36:25+09:00). Rank Math <b>73점</b>. ③ 본문 이미지 2장(<code>pricing_table_ind1</code>·<code>tv_ind_search_macd</code>) 모두 HTTP 200(57KB·139KB) — 깨진 이미지 없음. ④ 서치콘솔 URL 검사 → <b>색인 생성 요청됨</b>(“우선순위 크롤링 대기열에 추가되었습니다”). ⑤ <code>post-sitemap.xml</code> 재제출 — 제출·마지막 읽은 날짜 2026. 12. 4., 상태 성공, 발견 페이지 <b>29 → 30</b>. 캡처: <code>worklogs/captures/2026-12-04-gsc-426/</code>.</div>
@@ -167,7 +179,7 @@
         <a href="https://theinformationinthestock.co.kr/tradingview-chart-types-guide/" target="_blank">12/03 차트 종류</a> ·
         <a href="https://theinformationinthestock.co.kr/philadelphia-semiconductor-index-tradingview/" target="_blank">12/03 필라델피아 반도체 지수</a> ·
         <a href="https://theinformationinthestock.co.kr/tradingview-free-plan-limits/" target="_blank">12/04 무료 플랜 제한</a> ·
-        <a href="https://theinformationinthestock.co.kr/?p=436" target="_blank">12/04 전력 인프라 투자(예약)</a> ·
+        <a href="https://theinformationinthestock.co.kr/power-infrastructure-investment-value-chain/" target="_blank">12/04 전력 인프라 투자(공개)</a> ·
         <a href="https://theinformationinthestock.co.kr/?p=437" target="_blank">12/05 상장폐지(예약)</a> ·
         <a href="https://theinformationinthestock.co.kr/tradingview-economic-calendar-guide/" target="_blank">11/29 경제 캘린더</a> ·
         <a href="https://theinformationinthestock.co.kr/tradingview-compare-relative-strength/" target="_blank">11/29 차트 비교(복구)</a> ·
