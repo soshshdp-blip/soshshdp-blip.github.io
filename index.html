@@ -265,6 +265,7 @@
       <div class="rt"><span class="tm">07:30</span><span class="tx">컨디션 연구소 · 4편 임시저장</span><span class="st">완료</span></div>
       <div class="rt"><span class="tm">10:36</span><span class="tx">워드프레스 · 로그 스케일 1편 발행 + 색인</span><span class="st">완료</span></div>
       <div class="rt"><span class="tm">15:21</span><span class="tx">워드프레스 · 15:00 예약글 공개 복구 + 색인 요청·사이트맵</span><span class="st">완료</span></div>
+      <div class="rt"><span class="tm">08:50</span><span class="tx">무료응모 · 12/10 마감 1건 응모(누적 137건) · 인스타 44건 보류 확정(로그인 캡차)</span><span class="st">완료</span></div>
       <div class="rt"><span class="tm">08:25</span><span class="tx">무료응모 · 12/9 마감 4건 응모(누적 136건) · 보류 53건(인스타 로그인 캡차)</span><span class="st">완료</span></div>
       <div class="rt"><span class="tm">09:45</span><span class="tx">무료응모 · 12/5 마감 5건 응모(누적 129건) · 보류 2건(네이버 로그인)</span><span class="st">완료</span></div>
       <div class="rt"><span class="tm">10:45</span><span class="tx">무료응모 · 12/3 마감 14건 응모(누적 123건) · 제외 8건 · 보류 15건</span><span class="st">완료</span></div>
@@ -306,6 +307,7 @@
       <button class="feed" data-go="blog"><div class="ft">08:25 · 네이버 블로그</div><div class="fm"><b>팁인라이프 4편 임시저장</b> 무선청소기·롱패딩·유튜브프리미엄가격·기프트 · 1,038~1,188자 · 발행 없음</div></button>
       <button class="feed" data-go="blog"><div class="ft">16:06 · 네이버 블로그</div><div class="fm"><b>새 프롬프트 4편</b> 팁 크리스마스트리·아이폰배터리교체 / 컨디션 손목터널증후군·식곤증 · 1,000~1,400자 · 소제목 3개 · 발행 없음</div></button>
       <button class="feed" data-go="wp"><div class="ft">10:36 · 워드프레스</div><div class="fm"><b>트레이딩뷰 로그 스케일</b> 발행 · 공백 제외 3,207자 · Rank Math 74점 · 색인 요청 + 사이트맵 재제출</div></button>
+      <button class="feed" data-go="free"><div class="ft">08:50 · 무료응모</div><div class="fm"><b>12/10 마감 1건 응모</b> · 서초구 2026 10대 뉴스 투표(3개 뉴스 선택·이름·휴대폰) — <b>누적 137건</b>. 인스타 44건은 캡션 전부 확인했으나 폼 대체 0건 → 보류 확정, 유튜브 확인 4건은 캡처+폼 필수로 제외, 네이버 로그인 7건은 계정 보호 위해 미시도</div></button>
       <button class="feed" data-go="free"><div class="ft">08:25 · 무료응모</div><div class="fm"><b>12/9 마감 4건 응모</b> · 인천공항 설문(71문항)·경기아트센터 설문 · 삼양그룹 스민남 EP.10 · 법원도서관 판례 대 판례 — <b>누적 136건</b> (인스타 로그인 캡차로 45건 보류)</div></button>
       <button class="feed" data-go="free"><div class="ft">09:45 · 무료응모</div><div class="fm"><b>12/5 마감 5건 응모</b> · 맥스포츠 교촌 허니콤보 · 써모스 멀티쿡팬 · 경북선관위 네이버페이 · 폼폼푸린 마스크팩 · 오디오디투어 올리브영 쿠폰 · 누적 129건</div></button>
       <button class="feed" data-go="free"><div class="ft">10:45 · 무료응모</div><div class="fm"><b>12/3 마감 14건 응모</b> · KT 투썸 5만원·SPC삼립 호빵·경기앵커·삼양 순금·서평원 올리브영(설문)·아정당·온비드(폼)·용인시의회·로컬100·진천선수촌·참이맛감자탕·여농티비·화재보험협회(설문+댓글)·기장군(구글폼+댓글) · 누적 124건</div></button>
@@ -361,12 +363,13 @@
     free: {
       name:'무료응모 · 체험단',
       short:'무료응모·체험단',
-      count:'136', unit:'건', tone:'green',
-      lines:['오늘 4건 완료','인천공항·경기아트센터·삼양·법원도서관'],
-      sub:'누적 136건 · 오늘 4건 · 보류 53건',
-      stats:[{k:'누적 완료',v:'136',u:'건'},{k:'오늘 완료',v:'4',u:'건'},{k:'보류·대기',v:'53',u:'건'}],
+      count:'137', unit:'건', tone:'green',
+      lines:['오늘 1건 완료','서초구 10대 뉴스 투표'],
+      sub:'누적 137건 · 오늘 1건 · 보류 44건',
+      stats:[{k:'누적 완료',v:'137',u:'건'},{k:'오늘 완료',v:'1',u:'건'},{k:'보류·대기',v:'44',u:'건'}],
       groups:[
         {label:'완료 · 최근', items:[
+          {s:'done', t:'2026-12-10 · 12/10 마감 1건 완료 (누적 137건)',
           {s:'done', t:'2026-12-09 · 12/9 마감 4건 완료 (누적 136건)',
            d:'인천국제공항공사 사회공헌 전략 설문(네이버폼 71문항) · 경기아트센터 SNS 채널 이용자 만족도 조사(네이버폼 15문항 제출) · 삼양그룹 스민남 EP.10 영상 퀴즈(유튜브 댓글 정답 수술용봉합사) · 법원도서관 판례 대 판례 3화 댓글 이벤트. 부분 1건(한국로봇산업진흥원, 구글폼 마감), 제외 4건, 인스타 로그인 캡차로 45건 보류.'},
           {s:'done', t:'2026-12-05 · 12/5 23:59 마감 5건 완료 (누적 129건)',
